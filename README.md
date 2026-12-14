@@ -1,6 +1,6 @@
-# MSIL external data puller
+# external data puller
 
-Pulls the external sources listed in *MSIL External Data - Sales and Service - Detailed* for a date range, into one
+Pulls the external sources listed in * External Data - Sales and Service - Detailed* for a date range, into one
 folder of CSVs plus a run report saying exactly what worked, what was skipped and why.
 
 ## Setup
@@ -9,7 +9,7 @@ pip install -r requirements.txt
 cp .env.example .env            # add DATA_GOV_IN_API_KEY (free) and point DISTRICTS_FILE / WORKBOOK_PATH
 python -m extdata check         # FIRST: probes every automatic source from your network
 python -m extdata catalog       # the 35 sources, tier, kind, terms
-python -m extdata run --start 2026-10-01 --end 2026-10-31 --workbook "MSIL External Data.xlsx"
+python -m extdata run --start 2026-10-01 --end 2026-10-31 --workbook "External Data.xlsx"
 streamlit run app.py            # same thing with a UI
 python -m pytest -q tests       # offline logic tests
 ```
@@ -31,7 +31,7 @@ Every run writes `_run_report.csv`: status per source = ok / partial / skipped /
   `archive/sachet_alerts.csv`. Nothing before the first run can be recovered.
 * **VAHAN (4)** is monthly by RTO from a community mirror, not an official feed, and has no maker x fuel x class
   cross-tab. `all_makers_all_classes_registrations` includes two-wheelers: it is not a car-share denominator. Your sheet
-  already plans to replace this with MSIL-provided data; do that for production.
+  already plans to replace this with  -provided data; do that for production.
 * **CPI** base-2012 and base-2024 are returned unlinked; apply MoSPI's linking factors (in your sheet) downstream.
 * **NASA POWER** lags real time by a few days and is ~50 km resolution; `districts.csv` needs lgd_code,lat,lon (export
   from your "District weather calendar" tab). Rain/heat tests may prefer IMD gridded data (bulk download, not wired).
