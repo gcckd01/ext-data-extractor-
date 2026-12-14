@@ -1,0 +1,6 @@
+@"
+lgd_code,district,state,lat,lon
+1,Test Delhi,Delhi,28.6139,77.2090
+2,Test Mumbai,Maharashtra,19.0760,72.8777
+3,Test Bengaluru,Karnataka,12.9716,77.5946
+"@ | Set-Content districts.csv
